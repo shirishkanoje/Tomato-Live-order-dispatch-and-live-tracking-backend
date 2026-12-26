@@ -93,6 +93,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(a -> a
                 .dispatcherTypeMatchers(DispatcherType.ASYNC, DispatcherType.ERROR).permitAll()
                 .requestMatchers(
+                    "/",
                     "/health",
                     "/docs",
                     "/docs/**",
