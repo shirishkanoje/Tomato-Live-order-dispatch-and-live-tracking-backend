@@ -72,19 +72,21 @@ public class SecurityConfig {
 
         http
             .csrf(AbstractHttpConfigurer::disable)
-                .cors(c -> c.configurationSource(req -> {
-                    var cfg = new org.springframework.web.cors.CorsConfiguration();
-                    cfg.setAllowedOriginPatterns(java.util.List.of("http://localhost:*"));
-                    cfg.setAllowedMethods(java.util.List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-                    cfg.setAllowedHeaders(java.util.List.of("Authorization", "Content-Type", "Idempotency-Key"));
-                    cfg.setAllowCredentials(true);
-                    return cfg;
-                }))
-                .headers(h -> h
-                        .contentSecurityPolicy(csp -> csp.policyDirectives("default-src 'self'"))
-                        .frameOptions(f -> f.deny())
-                        .contentTypeOptions(ct -> {})
-                )
+            .cors(c -> c.configurationSource(req -> {
+                var cfg = new org.springframework.web.cors.CorsConfiguration();
+                cfg.setAllowedOriginPatterns(java.util.List.of("http://localhost:*"));
+                cfg.setAllowedMethods(java.util.List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+                cfg.setAllowedHeaders(java.util.List.of("Authorization", "Content-Type", "Idempotency-Key"));
+                cfg.setAllowCredentials(true);
+                return cfg;
+            }))
+            .headers(h -> h
+                .contentSecurityPolicy(csp -> csp.policyDirectives(
+                    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+                ))
+                .frameOptions(f -> f.deny())
+                .contentTypeOptions(ct -> {})
+            )
             .formLogin(AbstractHttpConfigurer::disable)
             .httpBasic(AbstractHttpConfigurer::disable)
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -93,7 +95,9 @@ public class SecurityConfig {
                 .requestMatchers(
                     "/health",
                     "/docs",
+                    "/docs/**",
                     "/swagger-ui/**",
+                    "/swagger-ui.html",
                     "/v3/api-docs/**",
                     "/api/auth/**",
                     "/api/payments/webhook",
