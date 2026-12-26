@@ -26,6 +26,9 @@
 
 </div>
 
+> **⏳ Note on Initial Load Time (Render Free Tier):**  
+> This backend is deployed on **Render's Free Tier**. After a period of inactivity, the service spins down and may take **30–60 seconds to wake up** on the very first request (cold start). Once awake, all endpoints and real-time SSE streams respond normally — any initial delay is due to the free hosting tier, not the application code. Please hit [`/health`](https://tomato-live-order-dispatch-and-live-lp5z.onrender.com/health) first if it feels slow on the first click.
+
 ---
 
 A production-oriented food delivery backend built with **Java 25 (Virtual Threads)**, **Spring Boot 4.2.x**, **PostgreSQL (Prisma)**, **Redis / Valkey GEO**, and **Server-Sent Events (SSE)**. Designed for high concurrency, idempotent operations, safe state transitions, and real-time order and rider tracking.
@@ -44,7 +47,7 @@ A production-oriented food delivery backend built with **Java 25 (Virtual Thread
 | **Cache & Geo Store**  | Redis / Valkey GEO (pluggable with in-memory fallback for local dev)                        |
 | **Realtime**           | Server-Sent Events (SSE) with 15-second heartbeats                                          |
 | **API Docs**           | Springdoc OpenAPI (`springdoc-openapi-starter-webmvc-ui` 2.8.5 at `/docs` & `/v3/api-docs`) |
-| **Deployment**         | Docker on Render (Oregon US West)                                                           |
+| **Deployment**         | Docker on Render Free Tier (Oregon US West — cold start possible)                           |
 
 ---
 
