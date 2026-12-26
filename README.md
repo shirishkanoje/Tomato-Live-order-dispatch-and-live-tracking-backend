@@ -1,11 +1,35 @@
-# Tomato Live — Order Dispatch & Live Tracking Backend
+<div align="center">
+
+<!-- Animated Typing Header -->
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&duration=2800&pause=1000&color=FF5252&center=true&vCenter=true&width=720&lines=Tomato+Live+%F0%9F%8D%85;Order+Dispatch+%26+Live+Tracking+Backend;Java+25+%E2%80%A2+Spring+Boot+4.2+%E2%80%A2+Redis+GEO" alt="Tomato Live" />
+
+<br />
+
+<!-- Live Status & Action Badges -->
+<p>
+  <a href="https://tomato-live-order-dispatch-and-live-lp5z.onrender.com/health">
+    <img src="https://img.shields.io/badge/LIVE_STATUS-ONLINE_%F0%9F%9F%A2-2EA043?style=for-the-badge&logo=render&logoColor=white" alt="Live Status" />
+  </a>
+  <a href="https://tomato-live-order-dispatch-and-live-lp5z.onrender.com/docs">
+    <img src="https://img.shields.io/badge/SWAGGER_UI-OPEN_DOCS_%F0%9F%93%96-FF6C37?style=for-the-badge&logo=swagger&logoColor=white" alt="Swagger UI" />
+  </a>
+  <a href="https://tomato-live-order-dispatch-and-live-lp5z.onrender.com/v3/api-docs">
+    <img src="https://img.shields.io/badge/OPENAPI_JSON-SCHEMA-3B82F6?style=for-the-badge&logo=openapiinitiative&logoColor=white" alt="OpenAPI JSON" />
+  </a>
+</p>
+
+<br />
+
+> ### 🚀 **CLICK HERE TO TEST LIVE DEPLOYMENT**
+> **Base URL:** [`https://tomato-live-order-dispatch-and-live-lp5z.onrender.com`](https://tomato-live-order-dispatch-and-live-lp5z.onrender.com)  
+> **👉 Interactive Swagger UI:** [`/docs`](https://tomato-live-order-dispatch-and-live-lp5z.onrender.com/docs) &nbsp;|&nbsp; **💓 Health Check:** [`/health`](https://tomato-live-order-dispatch-and-live-lp5z.onrender.com/health) &nbsp;|&nbsp; **📄 OpenAPI Schema:** [`/v3/api-docs`](https://tomato-live-order-dispatch-and-live-lp5z.onrender.com/v3/api-docs)
+
+</div>
+
+---
 
 A production-oriented food delivery backend built with **Java 25 (Virtual Threads)**, **Spring Boot 4.2.x**, **PostgreSQL (Prisma)**, **Redis / Valkey GEO**, and **Server-Sent Events (SSE)**. Designed for high concurrency, idempotent operations, safe state transitions, and real-time order and rider tracking.
 
-- **Live Base URL:** `https://tomato-live-order-dispatch-and-live-lp5z.onrender.com`
-- **Live Swagger UI (API Docs):** `https://tomato-live-order-dispatch-and-live-lp5z.onrender.com/docs`
-- **OpenAPI JSON Schema:** `https://tomato-live-order-dispatch-and-live-lp5z.onrender.com/v3/api-docs`
-- **Health Check:** `https://tomato-live-order-dispatch-and-live-lp5z.onrender.com/health`
 - **JSON Naming Strategy:** `SNAKE_CASE` (e.g., `restaurant_id`, `offer_id`, `eta_minutes`)
 
 ---
